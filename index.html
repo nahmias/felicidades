@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Maria — Countdown</title>
+<style>
+  :root {
+    --ink: #111111;
+    --muted: #888888;
+    --rule: #e8e8e8;
+    --paper: #ffffff;
+    --serif: "Times New Roman", Times, serif;
+    --sans: "Helvetica Neue", Helvetica, "Arial", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header — mirrors Art Partner's slim, all-text top bar */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 40px 0;
+  }
+  .mark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    letter-spacing: 0.01em;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+  }
+  nav li { color: var(--ink); }
+  nav li.muted { color: var(--muted); }
+
+  /* Main */
+  main {
+    flex: 1;
+    padding: 80px 40px 60px;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .lede {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 80px;
+    max-width: 18ch;
+  }
+
+  /* Stories */
+  .stories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  article.story {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+  }
+  article.story:last-child { border-bottom: 1px solid var(--rule); }
+
+  .meta .byline {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 6px;
+  }
+  .meta .pub {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    margin: 0 0 6px;
+    line-height: 1.1;
+  }
+  .meta .sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .clock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: end;
+    column-gap: 24px;
+  }
+
+  .unit { display: flex; flex-direction: column; align-items: flex-start; }
+  .unit .num {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit .lab {
+    margin-top: 14px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .done {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    grid-column: 1 / -1;
+  }
+
+  /* Footer */
+  footer {
+    padding: 24px 40px 28px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Mobile */
+  @media (max-width: 760px) {
+    header { padding: 20px 20px 0; }
+    nav ul { gap: 16px; font-size: 13px; }
+    main { padding: 48px 20px 40px; }
+    .lede { margin-bottom: 48px; }
+    article.story {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 36px 0;
+    }
+    .clock { column-gap: 12px; }
+    .unit .num { font-size: clamp(44px, 14vw, 72px); }
+    footer { padding: 20px; flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="mark">Maria</div>
+    <nav>
+      <ul>
+        <li>Countdown</li>
+        <li class="muted">London</li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">A two-act exit</p>
+    <h1 class="lede">A countdown, kept quietly, until the day she walks.</h1>
+
+    <section class="stories">
+      <article class="story" id="story-notice" data-target="2026-05-01T11:00:00+01:00">
+        <div class="meta">
+          <p class="byline">Act I</p>
+          <p class="pub">The Notice</p>
+          <p class="sub">May 1, 2026 — 11:00 London</p>
+        </div>
+        <div class="clock" id="clock-notice">
+          <div class="unit"><span class="num" data-d>--</span><span class="lab">Days</span></div>
+          <div class="unit"><span class="num" data-h>--</span><span class="lab">Hours</span></div>
+          <div class="unit"><span class="num" data-m>--</span><span class="lab">Minutes</span></div>
+          <div class="unit"><span class="num" data-s>--</span><span class="lab">Seconds</span></div>
+        </div>
+      </article>
+
+      <article class="story" id="story-last" data-target="2026-06-12T17:00:00+01:00">
+        <div class="meta">
+          <p class="byline">Act II</p>
+          <p class="pub">The Last Day</p>
+          <p class="sub">June 12, 2026 — 17:00 London</p>
+        </div>
+        <div class="clock" id="clock-last">
+          <div class="unit"><span class="num" data-d>--</span><span class="lab">Days</span></div>
+          <div class="unit"><span class="num" data-h>--</span><span class="lab">Hours</span></div>
+          <div class="unit"><span class="num" data-m>--</span><span class="lab">Minutes</span></div>
+          <div class="unit"><span class="num" data-s>--</span><span class="lab">Seconds</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>All times London (BST).</span>
+    <span>Private — not for circulation.</span>
+  </footer>
+
+<script>
+  (function () {
+    const stories = document.querySelectorAll('article.story');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function render(story, ms) {
+      const clock = story.querySelector('.clock');
+      if (ms <= 0) {
+        clock.innerHTML = '<p class="done">The day is here.</p>';
+        return false;
+      }
+      const s = Math.floor(ms / 1000);
+      const days = Math.floor(s / 86400);
+      const hours = Math.floor((s % 86400) / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      clock.querySelector('[data-d]').textContent = pad(days);
+      clock.querySelector('[data-h]').textContent = pad(hours);
+      clock.querySelector('[data-m]').textContent = pad(mins);
+      clock.querySelector('[data-s]').textContent = pad(secs);
+      return true;
+    }
+
+    function tick() {
+      const now = Date.now();
+      stories.forEach(story => {
+        const target = new Date(story.dataset.target).getTime();
+        render(story, target - now);
+      });
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
